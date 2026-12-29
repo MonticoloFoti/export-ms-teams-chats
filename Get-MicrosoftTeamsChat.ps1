@@ -144,7 +144,7 @@ foreach ($chat in $chats) {
                     $messageHTML = $messageHTML.Replace("###EDITED###", "$($null -ne $message.lastEditedDateTime)".ToLower())
                     $messageHTML = $messageHTML.Replace("###IMAGE###", $profilePicture)
                     $messageHTML = $messageHTML.Replace("###ME###", "$($message.from.user.displayName -eq $me.displayName)".ToLower())
-                    $messageHTML = $messageHTML.Replace("###NAME###", (Get-Initiator $message.from clientId $tenantId))
+                    $messageHTML = $messageHTML.Replace("###NAME###", (Get-Initiator $message.from $clientId $tenantId))
                     $messageHTML = $messageHTML.Replace("###PRIORITY###", $message.importance)
 
                     $messagesHTML += $messageHTML
