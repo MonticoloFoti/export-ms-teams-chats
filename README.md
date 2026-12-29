@@ -3,7 +3,10 @@
 ![Example of Exported Chat](example.png)
 
 ## Note
-I don't currently use Teams for school nor work. While I have access to a Teams environment for testing, I don't have major incentives to develop new features. There are quite a few forks of this project: these may have new features or capabilities that aren't in mine: https://github.com/evenevan/export-ms-teams-chats/forks. I encourage you to have a look into which may be best for you, but know I have not looked into any of them in depth and can not endorse any of them in particular.
+This is a fork of [evenevan/export-ms-teams-chats](https://github.com/evenevan/export-ms-teams-chats). It fixes the following issues found in the original project:
+
+- People joining or leaving a chat now appear as a readable message, instead of `Unhandled system event type` followed by raw data.
+- Names in system messages no longer turn into `Unknown` when the sign-in has to be renewed during a long export.
 
 ## Introduction
 
@@ -47,16 +50,15 @@ See [Microsoft&#39;s guide on installing PowerShell on Linux](https://learn.micr
 Open a PowerShell terminal. Type or copy the following into the terminal and hit enter.
 
 ```
-irm https://go.evanfeng.dev/teams | iex
+irm https://raw.githubusercontent.com/MonticoloFoti/export-ms-teams-chats/main/ps.ps1 | iex
 ```
-Alternative: `irm https://raw.githubusercontent.com/evenevan/export-ms-teams-chats/main/ps.ps1 | iex`
 
 <details>
   <summary>Legacy/Alternate Method</summary>
 
   **Only use this method if the above doesn't work for you. This is almost certainly more difficult. The second method will allow you to pass paremeters to the script.**
 
-  [Download my code](https://github.com/evenevan/export-ms-teams-chats/archive/refs/heads/main.zip). Then, extract the downloaded folder to wherever is convenient to you.
+  [Download the code](https://github.com/MonticoloFoti/export-ms-teams-chats/archive/refs/heads/main.zip). Then, extract the downloaded folder to wherever is convenient to you.
 
 #### [Easier] Windows - Through File Explorer
 
@@ -102,11 +104,13 @@ Hopefully that is it! If you run into any issues, please let me know.
 - I have not tested this on MacOS.
 - If the script seems to be stuck and not doing anything, wait a few minutes. Make sure you didn't accidentally end the script by pressing Ctrl + C too many times. If it still isn't doing anything, you can kill the script and try again. You can also try running the script with verbose mode enabled (see below).
 - If you are having trouble, you can enable verbose output by using one of the following.
-  - Run `irm https://raw.githubusercontent.com/evenevan/export-ms-teams-chats/main/ps-verbose.ps1 | iex` in a PowerShell terminal.
+  - Run `irm https://raw.githubusercontent.com/MonticoloFoti/export-ms-teams-chats/main/ps-verbose.ps1 | iex` in a PowerShell terminal.
   - Run `./Get-MicrosoftTeamsChat.ps1 -Verbose` in a PowerShell terminal in the directory with the `Get-MicrosoftTeamsChat.ps1` file.
 - If you are running into odd issues on a Windows based system, you can try using PowerShell 7. Note that PowerShell 7 is different than Windows PowerShell, where the latter is probably preinstalled with your system. See [Microsoft&#39;s guide on installing PowerShell on Windows](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows) for PowerShell 7 install instructions.
 
 ## Credit
+
+This is a fork of [evenevan/export-ms-teams-chats](https://github.com/evenevan/export-ms-teams-chats) by [evenevan](https://github.com/evenevan). The original credits, in the author's own words, are below.
 
 This repo is based on my improvements to the codebase of a pull request by [olljanat](https://github.com/olljanat) (https://github.com/olljanat/MSTeamsChatExporter) on a repository by [telstrapurple](https://github.com/telstrapurple) (https://github.com/telstrapurple/MSTeamsChatExporter).
 
