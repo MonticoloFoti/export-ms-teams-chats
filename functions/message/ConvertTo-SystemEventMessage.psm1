@@ -10,15 +10,15 @@ function ConvertTo-SystemEventMessage ($eventDetail, $clientId, $tenantId) {
             Break
         }
         "#microsoft.graph.callStartedEventMessageDetail" {
-            "$(Get-Initiator $eventDetail.initiator $clientId, $tenantId) started a call."
+            "$(Get-Initiator $eventDetail.initiator $clientId $tenantId) started a call."
             Break
         }
         "#microsoft.graph.chatRenamedEventMessageDetail" {
-            "$(Get-Initiator $eventDetail.initiator $clientId, $tenantId) changed the chat name to $($eventDetail.chatDisplayName)."
+            "$(Get-Initiator $eventDetail.initiator $clientId $tenantId) changed the chat name to $($eventDetail.chatDisplayName)."
             Break
         }
         "#microsoft.graph.membersAddedEventMessageDetail" {
-            "$(Get-Initiator $eventDetail.initiator $clientId, $tenantId) added $(($eventDetail.members | ForEach-Object { Get-DisplayName $_.id $clientId $tenantId }) -join ", ")."
+            "$(Get-Initiator $eventDetail.initiator $clientId $tenantId) added $(($eventDetail.members | ForEach-Object { Get-DisplayName $_.id $clientId $tenantId }) -join ", ")."
 
             Break
         }
@@ -31,23 +31,31 @@ function ConvertTo-SystemEventMessage ($eventDetail, $clientId, $tenantId) {
                 "$(Get-DisplayName $eventDetail.members[0].id $clientId $tenantId) left."
             }
             else {
-                "$(Get-Initiator $eventDetail.initiator $clientId, $tenantId) removed $(($eventDetail.members | ForEach-Object { Get-DisplayName $_.id $clientId $tenantId }) -join ", ")."
+                "$(Get-Initiator $eventDetail.initiator $clientId $tenantId) removed $(($eventDetail.members | ForEach-Object { Get-DisplayName $_.id $clientId $tenantId }) -join ", ")."
             }
             
             Break
         }
         "#microsoft.graph.messagePinnedEventMessageDetail" {
-            "$(Get-Initiator $eventDetail.initiator $clientId, $tenantId) pinned a message."
+            "$(Get-Initiator $eventDetail.initiator $clientId $tenantId) pinned a message."
             Break
         }
         "#microsoft.graph.messageUnpinnedEventMessageDetail" {
-            "$(Get-Initiator $eventDetail.initiator $clientId, $tenantId) unpinned a message."
+            "$(Get-Initiator $eventDetail.initiator $clientId $tenantId) unpinned a message."
         }
         "#microsoft.graph.teamsAppInstalledEventMessageDetail" {
-            "$(Get-Initiator $eventDetail.initiator $clientId, $tenantId) added $($eventDetail.teamsAppDisplayName) here."
+            "$(Get-Initiator $eventDetail.initiator $clientId $tenantId) added $($eventDetail.teamsAppDisplayName) here."
         }
         "#microsoft.graph.teamsAppRemovedEventMessageDetail" {
-            "$(Get-Initiator $eventDetail.initiator $clientId, $tenantId) removed $($eventDetail.teamsAppDisplayName)."
+            "$(Get-Initiator $eventDetail.initiator $clientId $tenantId) removed $($eventDetail.teamsAppDisplayName)."
+        }
+		"#microsoft.graph.membersJoinedEventMessageDetail" {
+            "$(($eventDetail.members | ForEach-Object { if ($_.displayName) { $_.displayName } else { Get-DisplayName $_.id $clientId $tenantId } }) -join ", ") joined the chat."
+            Break
+        }
+        "#microsoft.graph.membersLeftEventMessageDetail" {
+            "$(($eventDetail.members | ForEach-Object { if ($_.displayName) { $_.displayName } else { Get-DisplayName $_.id $clientId $tenantId } }) -join ", ") left the chat."
+            Break
         }
         Default {
             Write-Warning "Unhandled system event type: $($eventDetail."@odata.type")"
