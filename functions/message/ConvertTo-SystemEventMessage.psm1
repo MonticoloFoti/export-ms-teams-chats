@@ -6,7 +6,29 @@ function ConvertTo-SystemEventMessage ($eventDetail, $clientId, $tenantId) {
     # https://learn.microsoft.com/en-us/graph/system-messages#supported-system-message-events
     switch ($eventDetail."@odata.type") {
         "#microsoft.graph.callEndedEventMessageDetail" {
-            "Call ended after $($eventDetail.callDuration)."
+            # Graph returns an ISO 8601 duration, e.g. PT23M19S.
+            try {
+                $duration = [System.Xml.XmlConvert]::ToTimeSpan([string]$eventDetail.callDuration)
+            }
+            catch {
+                $duration = $null
+            }
+
+            if ($null -eq $duration -or $duration.Ticks -lt 0) {
+                "Call ended (duration unavailable)."
+            }
+            elseif ($duration.Ticks -gt 0 -and $duration.TotalSeconds -lt 1) {
+                "Call ended after less than 1 s."
+            }
+            else {
+                $hours = 24 * $duration.Days + $duration.Hours
+                $parts = @(
+                    if ($hours -gt 0) { "$hours h" }
+                    if ($duration.Minutes -gt 0) { "$($duration.Minutes) min" }
+                    if ($duration.Seconds -gt 0 -or $duration.Ticks -eq 0) { "$($duration.Seconds) s" }
+                )
+                "Call ended after $($parts -join ' ')."
+            }
             Break
         }
         "#microsoft.graph.callStartedEventMessageDetail" {
